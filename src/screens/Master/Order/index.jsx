@@ -279,7 +279,7 @@ export default function Order({navigation}) {
   };
 
   const orderCards = ({item}) => {
-    console.log(item)
+    console.log(item.transaction_model.user.name);
     const dropdownOptions = [
       {
         id: 'Edit',
@@ -324,7 +324,7 @@ export default function Order({navigation}) {
                 <Text
                   className="font-poppins-medium text-base"
                   style={{color: isDarkMode ? DARK_COLOR : LIGHT_COLOR}}>
-                  {item?.user?.name}
+                  {item?.transaction_model?.user?.name}
                 </Text>
 
                 <View className="flex-row gap-x-2">

@@ -148,7 +148,6 @@ export default function Pulsa({navigation}) {
         product_name: selectItem?.product_name,
         product_price: selectItem?.product_price,
         customer_name: nameCustomer,
-        user_id: userId,
       });
       queryClient.invalidateQueries('/auth/histori');
       navigation.replace('SuccessNotif', {
@@ -361,7 +360,7 @@ export default function Pulsa({navigation}) {
           )
         ) : (
           <View className=" justify-items-start items-start ">
-            <Text className="text-red-400 mt-1 text-sm font-poppins-regular">
+            <Text className="text-red-400 mt-1 text-xs font-poppins-regular">
               Masukkan nomor minimal 4 digit untuk melihat produk
             </Text>
           </View>

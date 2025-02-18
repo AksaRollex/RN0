@@ -5,9 +5,17 @@ import {
   ScrollView,
   useColorScheme,
   Linking,
+  TextInput,
 } from 'react-native';
 import React, {useEffect} from 'react';
-import {BLUE_COLOR, DARK_BACKGROUND, LIGHT_BACKGROUND} from '../../utils/const';
+import {
+  BLUE_COLOR,
+  DARK_BACKGROUND,
+  DARK_COLOR,
+  LIGHT_BACKGROUND,
+  LIGHT_COLOR,
+  SLATE_COLOR,
+} from '../../utils/const';
 import {
   Phone,
   Mail,
@@ -16,6 +24,8 @@ import {
   Clock,
   User,
 } from 'lucide-react-native';
+import {TextField} from 'react-native-ui-lib';
+import {Controller, useForm} from 'react-hook-form';
 
 const CustomerService = ({route, navigation}) => {
   const isDarkMode = useColorScheme() === 'dark';
@@ -74,15 +84,22 @@ const CustomerService = ({route, navigation}) => {
     // },
   ];
 
+  const {
+    control,
+    formState: {errors},
+  } = useForm();
+
   return (
     <ScrollView
       className="w-full h-full p-3"
       style={{
         backgroundColor: isDarkMode ? DARK_BACKGROUND : LIGHT_BACKGROUND,
       }}>
-      <View className="p-4 rounded-xl" style={{  backgroundColor : isDarkMode ? '#262626' : '#fff' }}>
+      <View
+        className="p-4 rounded-xl"
+        style={{backgroundColor: isDarkMode ? '#262626' : '#fff'}}>
         {/* Status Card */}
-        <View
+        {/* <View
           className="p-4 mb-6 rounded-xl"
           style={{backgroundColor: isDarkMode ? '#242424' : '#F3F4F6'}}>
           <View className="flex-row items-center justify-between mb-3">
@@ -107,7 +124,7 @@ const CustomerService = ({route, navigation}) => {
             } font-poppins-regular text-xs`}>
             Waktu respons rata-rata: 10-15 menit
           </Text>
-        </View>
+        </View> */}
 
         {/* Support Options */}
         <View className="flex-row flex-wrap justify-between">
@@ -160,6 +177,73 @@ const CustomerService = ({route, navigation}) => {
             Email: naysacell837@gmail.com
           </Text>
         </View>
+      </View>
+      <View
+        className="p-4 gap-y-5 my-2 rounded-xl"
+        style={{backgroundColor: isDarkMode ? '#262626' : '#fff'}}>
+        <Controller
+          control={control}
+          name="title"
+          rules={{required: 'Judul tidak boleh kosong'}}
+          render={({field: {onChange, value, onBlur}}) => (
+            <>
+              <Text
+                className="font-poppins-medium"
+                style={{color: isDarkMode ? DARK_COLOR : LIGHT_COLOR}}>
+                Judul
+              </Text>
+              <TextInput
+                label="title"
+                color={isDarkMode ? DARK_COLOR : LIGHT_COLOR}
+                placeholderTextColor={SLATE_COLOR}
+                style={{
+                  fontFamily: 'Poppins-Regular',
+                  backgroundColor: isDarkMode ? '#262626' : '#fff',
+                }}
+                className={`h-12 w-full rounded-xl px-4 border-[0.5px] ${
+                  errors.title ? 'border-red-500' : 'border-stone-600'
+                }`}
+                onBlur={onBlur}
+                value={value}
+                onChangeText={onChange}></TextInput>
+            </>
+          )}
+        />
+        <Controller
+          control={control}
+          name="title"
+          rules={{required: 'Judul tidak boleh kosong'}}
+          render={({field: {onChange, value, onBlur}}) => (
+            <>
+              <Text
+                className="font-poppins-medium"
+                style={{color: isDarkMode ? DARK_COLOR : LIGHT_COLOR}}>
+                Perihal
+              </Text>
+              <TextInput
+                label="title"
+                color={isDarkMode ? DARK_COLOR : LIGHT_COLOR}
+                placeholderTextColor={SLATE_COLOR}
+                style={{
+                  fontFamily: 'Poppins-Regular',
+                  backgroundColor: isDarkMode ? '#262626' : '#fff',
+                }}
+                className={`h-20 w-full rounded-xl px-4 border-[0.5px] ${
+                  errors.title ? 'border-red-500' : 'border-stone-600'
+                }`}
+                onBlur={onBlur}
+                value={value}
+                onChangeText={onChange}></TextInput>
+            </>
+          )}
+        />
+        <TouchableOpacity
+          className="w-full rounded-xl mx-auto px-4 h-12 items-center justify-center"
+          style={{
+            backgroundColor: BLUE_COLOR,
+          }}>
+          <Text className="text-white text-sm font-poppins-bold">KIRIM</Text>
+        </TouchableOpacity>
       </View>
     </ScrollView>
   );

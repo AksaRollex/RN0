@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.neysacell_mb"
+    namespace "com.griyakostdna"
     defaultConfig {
-        applicationId "com.neysacell_mb"
+        applicationId "com.griyakostdna"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -87,16 +87,16 @@ android {
     }
     signingConfigs {
         debug {
-            storeFile file('debug.keystore')
-            storePassword 'android'
-            keyAlias 'androiddebugkey'
-            keyPassword 'android'
+            // storeFile file('debug.keystore')
+            // storePassword 'android'
+            // keyAlias 'androiddebugkey'
+            // keyPassword 'android'
         }
         release {
-            storeFile file('naysacells.keystore')
-            storePassword '12345678'
-            keyAlias 'naysacells'
-            keyPassword '12345678'
+            // storeFile file('xxx.keystore')
+            // storePassword 'xxx'
+            // keyAlias 'xxx'
+            // keyPassword 'xxx'
     }
     }
     buildTypes {

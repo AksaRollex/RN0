@@ -1,4 +1,4 @@
-package com.neysacell_mb
+package com.griyakostdna
 
 import android.app.Application
 import com.facebook.react.PackageList
